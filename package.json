@@ -1,0 +1,38 @@
+{
+  "name": "keymatch",
+  "productName": "KeyMatch",
+  "version": "0.5.1",
+  "description": "Sugerencias armónicas en vivo para DJs (Serato, Rekordbox, Traktor)",
+  "main": "main.js",
+  "author": "TU_NOMBRE",
+  "license": "MIT",
+  "repository": "github:djbmix/KeyMatch",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --publish never"
+  },
+  "dependencies": { "music-metadata": "^10.0.0" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "com.keymatch.app",
+    "productName": "KeyMatch",
+    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "assets/**"],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [{ "target": "dmg", "arch": ["x64"] }],
+      "icon": "assets/icon.png",
+      "identity": null,
+      "artifactName": "KeyMatch-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Instalar KeyMatch",
+      "background": "assets/dmg-background.png",
+      "window": { "width": 540, "height": 380 },
+      "iconSize": 110,
+      "contents": [
+        { "x": 135, "y": 190, "type": "file" },
+        { "x": 405, "y": 190, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
+}
