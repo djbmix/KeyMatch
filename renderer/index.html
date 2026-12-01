@@ -33,14 +33,18 @@
   <div class="info">
     <div class="label">Sonando ahora</div>
     <div class="title" id="title">Esperando un tema…</div>
-    <div class="sub" id="sub">Toca un tema en Serato y aparecerá aquí.</div>
+    <div class="sub" id="sub">Búscalo arriba para ver sugerencias.</div>
   </div>
   <div class="badges"><span class="badge" id="key">–</span><span class="line"></span><span class="badge" id="bpm">– BPM</span></div>
 </section>
 
+<div class="search">
+  <input id="q" placeholder="Busca el tema que cargaste (título o artista) y presiona Enter" autocomplete="off" spellcheck="false">
+  <div id="res" class="res hidden"></div>
+</div>
 <div class="note" id="note"></div>
 
-<details id="gen"><summary>Géneros (tus crates)</summary><div id="glist" class="chips"></div></details>
+<details id="gen"><summary>Géneros (tus crates)</summary><label class="chip rootsel">Crate que contiene tus géneros <select id="root"></select></label><div id="glist" class="chips"></div></details>
 
 <main>
   <section class="panel"><h2>Mismo género <span id="n1">– 10 sugerencias</span></h2><div id="same" class="list"></div></section>

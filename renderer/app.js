@@ -31,6 +31,33 @@ function setServato(found) {
   $('pick').classList.toggle('hidden', found);
 }
 
+$('root').addEventListener('change', (e) => window.api.setRoot(e.target.value));
+
+const q = $('q'), res = $('res');
+let timer, first = null;
+function choose(t) {
+  window.api.setCurrent(t.path);
+  q.value = '';
+  res.classList.add('hidden');
+}
+async function doSearch() {
+  const r = await window.api.search(q.value);
+  first = r[0] || null;
+  res.replaceChildren();
+  res.classList.toggle('hidden', !r.length);
+  r.forEach((t) => {
+    const d = h('div', 'res-row', t.title + (t.artist ? ' – ' + t.artist : ''));
+    d.append(h('span', 'res-k', (t.key || '–') + ' · ' + (t.bpm || '–') + ' BPM'));
+    d.addEventListener('click', () => choose(t));
+    res.append(d);
+  });
+}
+q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(doSearch, 120); });
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && first) choose(first);
+  if (e.key === 'Escape') { q.value = ''; res.classList.add('hidden'); }
+});
+
 $('pick').addEventListener('click', () => window.api.pickSerato());
 $('range').addEventListener('change', (e) => window.api.setRange(parseFloat(e.target.value)));
 $('pin').addEventListener('click', (e) => {
@@ -61,7 +88,7 @@ function drawGenres(genres) {
 
 window.api.onStatus((s) => {
   setServato(s.found);
-  if (s.found && !s.session) $('note').textContent = 'Serato está conectado, pero aún no hay historial. Toca un tema en Serato.';
+  if (s.found && !s.session) $('note').textContent = 'No detecto el tema automáticamente. Búscalo arriba para ver sugerencias.';
 });
 
 window.api.onLibrary((l) => {
@@ -69,6 +96,11 @@ window.api.onLibrary((l) => {
   $('range').value = String(l.range);
   disabled = new Set(l.disabled);
   drawGenres(l.genres);
+  const sel = $('root');
+  sel.replaceChildren();
+  [['auto', 'Automático' + (l.rootName ? ' (' + l.rootName + ')' : '')], ['none', 'Ninguno'], ...l.tops.map((n) => [n, n])]
+    .forEach(([v, t]) => { const o = h('option', null, t); o.value = v; sel.append(o); });
+  sel.value = l.rootCfg;
   if (!l.found) {
     $('lib').textContent = '';
     $('note').textContent = 'No encontré la carpeta _Serato_ en ~/Music ni en tus discos externos.';
@@ -109,5 +141,5 @@ now.addEventListener('drop', (e) => {
   if (f) window.api.setCurrent(window.api.pathForFile(f));
 });
 
-fill('same', [], 'Esperando a Serato…');
-fill('other', [], 'Esperando a Serato…');
+fill('same', [], 'Busca el tema que está sonando para ver sugerencias.');
+fill('other', [], 'Busca el tema que está sonando para ver sugerencias.');
