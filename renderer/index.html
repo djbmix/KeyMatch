@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>KeyMatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#1f8bff" stroke-width="4" stroke-dasharray="26 6"/><ellipse cx="20" cy="31" rx="5" ry="4" fill="#fff"/><path d="M24 30V12l9 3v5l-6-2v12z" fill="#fff"/></svg>
+    <h1>KeyMatch</h1>
+  </div>
+  <div class="status">
+    <button id="pick" class="ghost hidden">Buscar carpeta _Serato_</button>
+    <span id="lib" class="muted"></span>
+    <span class="sep"></span>
+    <span class="dot" id="dot"></span><span id="serato">Serato no detectado</span>
+    <span class="sep"></span>
+    <label class="range">Rango
+      <select id="range">
+        <option value="0.03">±3%</option><option value="0.05">±5%</option><option value="0.08">±8%</option>
+        <option value="0.1" selected>±10%</option><option value="0.12">±12%</option><option value="0.15">±15%</option><option value="0.2">±20%</option>
+      </select>
+    </label>
+    <button id="pin" class="ghost">Fijar encima</button>
+  </div>
+</header>
+
+<section id="now" class="now">
+  <div class="cover"></div>
+  <div class="info">
+    <div class="label">Sonando ahora</div>
+    <div class="title" id="title">Esperando un tema…</div>
+    <div class="sub" id="sub">Toca un tema en Serato y aparecerá aquí.</div>
+  </div>
+  <div class="badges"><span class="badge" id="key">–</span><span class="line"></span><span class="badge" id="bpm">– BPM</span></div>
+</section>
+
+<div class="note" id="note"></div>
+
+<details id="gen"><summary>Géneros (tus crates)</summary><div id="glist" class="chips"></div></details>
+
+<main>
+  <section class="panel"><h2>Mismo género <span id="n1">– 10 sugerencias</span></h2><div id="same" class="list"></div></section>
+  <section class="panel"><h2>Otros géneros <span id="n2">– 10 sugerencias</span></h2><div id="other" class="list"></div></section>
+</main>
+
+<footer>Arrastra un tema al deck 1 o al deck 2</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "keymatch",
+  "productName": "KeyMatch",
+  "version": "0.2.0",
+  "description": "Sugerencias armónicas en vivo para Serato DJ",
+  "main": "main.js",
+  "author": "TU_NOMBRE",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "com.keymatch.app",
+    "productName": "KeyMatch",
+    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "assets/**"],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [{ "target": "dmg", "arch": ["x64"] }],
+      "icon": "assets/icon.png",
+      "identity": null
+    }
+  }
+}
