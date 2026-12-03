@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>KeyMatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" width="54" height="54" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ec4ff"/><stop offset="1" stop-color="#6a4dff"/></linearGradient></defs>
+      <circle class="ring" cx="24" cy="24" r="20" fill="none" stroke="url(#g)" stroke-width="4" stroke-dasharray="28 7" stroke-linecap="round"/>
+      <ellipse cx="20" cy="31" rx="5" ry="4" fill="#fff"/><path d="M24 30V12l9 3v5l-6-2v12z" fill="#fff"/>
+    </svg>
+    <div><h1>KeyMatch</h1><div class="tagline">Mezcla armónica en vivo</div></div>
+  </div>
+  <div id="apps" class="apps"></div>
+  <div class="tools">
+    <span id="libpill" class="pill"></span>
+    <div class="rangebox"><span>Rango</span><div id="range" class="seg"></div></div>
+    <button id="bell" class="icon" title="Avisos" aria-label="Avisos">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>
+      <span id="bellcount" class="bcount hidden">0</span>
+    </button>
+    <button id="gear" class="icon" title="Configuración" aria-label="Configuración">⚙</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+<div id="notices" class="notices hidden"></div>
+
+<section id="now" class="now">
+  <div class="cover"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="info">
+    <div class="label">Sonando ahora</div>
+    <div class="title" id="title">Busca el tema que está sonando</div>
+    <div class="sub" id="sub">Carga un tema en Serato y aparecerá aquí, o búscalo abajo.</div>
+    <div id="decks" class="decks"></div>
+  </div>
+  <div class="badges"><span class="kb big" id="key">–</span><span class="bpmb" id="bpm">– BPM</span></div>
+</section>
+
+<div class="search">
+  <span class="mag">⌕</span>
+  <input id="q" placeholder="Busca el tema que está sonando (título o artista) y presiona Enter" autocomplete="off" spellcheck="false">
+  <kbd>⌘F</kbd>
+  <div id="res" class="res hidden"></div>
+</div>
+
+<div class="sortbar"><span class="sl">Ordenar por</span><div id="sort" class="seg"></div><span class="sh">Los temas atenuados ya sonaron esta noche</span></div>
+
+<section id="empty" class="emptycard hidden">
+  <h2>Agrega tu primera librería</h2>
+  <p>Elige la carpeta de tu back up. Si tiene una carpeta <b>_Serato_</b>, KeyMatch lee tus crates, BPM y tonalidades. Si es solo música, usa los tags y las carpetas como géneros.</p>
+  <button class="btn" id="add1">+ Agregar carpeta</button>
+</section>
+
+<main id="lists">
+  <section class="panel"><h2>Mismo género <span id="n1">– 0 sugerencias</span></h2><div id="same" class="list"></div></section>
+  <section class="panel"><h2>Otros géneros <span id="n2">– 0 sugerencias</span></h2><div id="other" class="list"></div></section>
+</main>
+
+<footer><div class="tip">Arrastra una sugerencia a tu programa de DJ · pasa a ser el tema actual · doble clic en una fila hace lo mismo</div></footer>
+
+<div id="modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Configuración</h2><button id="close" class="icon" aria-label="Cerrar">✕</button></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
